@@ -1,0 +1,1275 @@
+let afficherGrille = true;
+
+// Taille d'une case de la grille
+let tailleCase = 20;
+
+// Nombre de colonnes et de lignes
+let colonnes = 20;
+let lignes = 20;
+
+function setup() {
+  createCanvas(
+    colonnes * tailleCase,
+    lignes * tailleCase
+  );
+
+  frameRate(5);
+
+  console.log("Jeu lancé");
+}
+
+function draw() {
+  background(220);
+
+  dessinerGrille();
+}
+
+function dessinerGrille() {
+
+  // Lignes verticales
+  for (let x = 0; x <= width; x += tailleCase) {
+    line(x, 0, x, height);
+  }
+
+  // Lignes horizontales
+  for (let y = 0; y <= height; y += tailleCase) {
+    line(0, y, width, y);
+  }
+
+}
+
+// Tableau contenant toutes les parties du serpent
+let snake = [];
+
+function setup() {
+  createCanvas(
+    colonnes * tailleCase,
+    lignes * tailleCase
+  );
+
+  // Création du serpent au centre
+  snake = [
+    { x: 10, y: 10 }, // tête
+    { x: 9, y: 10 },
+    { x: 8, y: 10 }
+  ];
+}
+
+function draw() {
+  background(220);
+
+  dessinerGrille();
+  dessinerSnake();
+}
+
+function dessinerGrille() {
+
+  // Lignes verticales
+  for (let x = 0; x <= width; x += tailleCase) {
+    line(x, 0, x, height);
+  }
+
+  // Lignes horizontales
+  for (let y = 0; y <= height; y += tailleCase) {
+    line(0, y, width, y);
+  }
+}
+
+function dessinerSnake() {
+
+  fill(0, 200, 0);
+  stroke(0);
+
+  // Dessine chaque segment du serpent
+  for (let segment of snake) {
+    rect(
+      segment.x * tailleCase,
+      segment.y * tailleCase,
+      tailleCase,
+      tailleCase
+    );
+  }
+}
+
+// Direction actuelle
+let directionX = 1;
+let directionY = 0;
+
+function setup() {
+  createCanvas(
+    colonnes * tailleCase,
+    lignes * tailleCase
+  );
+
+  // Le serpent commence au centre
+  snake = [
+    { x: 10, y: 10 }, // tête
+    { x: 9, y: 10 },
+    { x: 8, y: 10 }
+  ];
+
+  // Nombre de déplacements par seconde
+  frameRate(5);
+}
+
+function draw() {
+  background(220);
+
+  deplacerSnake();
+
+if (afficherGrille) {
+  dessinerGrille();
+}
+  dessinerSnake();
+}
+
+function deplacerSnake() {
+
+  // Récupère la tête actuelle
+  let tete = snake[0];
+
+  // Crée une nouvelle tête devant le serpent
+  let nouvelleTete = {
+    x: tete.x + directionX,
+    y: tete.y + directionY
+  };
+
+  // Ajoute la nouvelle tête au début du tableau
+  snake.unshift(nouvelleTete);
+
+  // Supprime le dernier segment
+  snake.pop();
+}
+
+function dessinerGrille() {
+
+  // Lignes verticales
+  for (let x = 0; x <= width; x += tailleCase) {
+    line(x, 0, x, height);
+  }
+
+  // Lignes horizontales
+  for (let y = 0; y <= height; y += tailleCase) {
+    line(0, y, width, y);
+  }
+}
+
+function dessinerSnake() {
+
+  fill(0, 200, 0);
+  stroke(0);
+
+  // Dessine chaque segment du serpent
+  for (let segment of snake) {
+    rect(
+      segment.x * tailleCase,
+      segment.y * tailleCase,
+      tailleCase,
+      tailleCase
+    );
+  }
+}
+
+function setup() {
+  createCanvas(
+    colonnes * tailleCase,
+    lignes * tailleCase
+  );
+
+  // Le serpent commence au centre
+  snake = [
+    { x: 10, y: 10 }, // tête
+    { x: 9, y: 10 },
+    { x: 8, y: 10 }
+  ];
+
+  // Nombre de déplacements par seconde
+  frameRate(5);
+}
+
+function draw() {
+  background(220);
+
+  deplacerSnake();
+
+  dessinerGrille();
+  dessinerSnake();
+}
+
+function deplacerSnake() {
+
+  // Récupère la tête actuelle
+  let tete = snake[0];
+
+  // Crée une nouvelle tête
+  let nouvelleTete = {
+    x: tete.x + directionX,
+    y: tete.y + directionY
+  };
+
+  // Ajoute la nouvelle tête
+  snake.unshift(nouvelleTete);
+
+  // Supprime le dernier segment
+  snake.pop();
+}
+
+function keyPressed() {
+  console.log(keyCode);
+
+  if (key === 'g' || key === 'G') {
+  afficherGrille = !afficherGrille;
+}
+
+  if (keyCode === UP_ARROW && directionY !== 1) {
+    directionX = 0;
+    directionY = -1;
+  }
+
+  else if (keyCode === DOWN_ARROW && directionY !== -1) {
+    directionX = 0;
+    directionY = 1;
+  }
+
+  else if (keyCode === LEFT_ARROW && directionX !== 1) {
+    directionX = -1;
+    directionY = 0;
+  }
+
+  else if (keyCode === RIGHT_ARROW && directionX !== -1) {
+    directionX = 1;
+    directionY = 0;
+  }
+
+  // Empêche le navigateur d'utiliser les flèches
+  return false;
+}
+
+function dessinerGrille() {
+
+  // Lignes verticales
+  for (let x = 0; x <= width; x += tailleCase) {
+    line(x, 0, x, height);
+  }
+
+  // Lignes horizontales
+  for (let y = 0; y <= height; y += tailleCase) {
+    line(0, y, width, y);
+  }
+}
+
+function dessinerSnake() {
+
+  fill(0, 200, 0);
+  stroke(0);
+
+  for (let segment of snake) {
+    rect(
+      segment.x * tailleCase,
+      segment.y * tailleCase,
+      tailleCase,
+      tailleCase
+    );
+  }
+}
+
+function setup() {
+  createCanvas(
+    colonnes * tailleCase,
+    lignes * tailleCase
+  );
+
+  // Le serpent commence au centre
+  snake = [
+    { x: 10, y: 10 }, // tête
+    { x: 9, y: 10 },
+    { x: 8, y: 10 }
+  ];
+
+  // Nombre de déplacements par seconde
+  frameRate(5);
+}
+
+function draw() {
+  background(220);
+
+  deplacerSnake();
+
+  dessinerGrille();
+  dessinerSnake();
+}
+
+function deplacerSnake() {
+
+  // Récupère la tête actuelle
+  let tete = snake[0];
+
+  // Nouvelle position de la tête
+  let nouvelleTete = {
+    x: tete.x + directionX,
+    y: tete.y + directionY
+  };
+
+  // Téléportation horizontale
+  if (nouvelleTete.x >= colonnes) {
+    nouvelleTete.x = 0;
+  }
+
+  if (nouvelleTete.x < 0) {
+    nouvelleTete.x = colonnes - 1;
+  }
+
+  // Téléportation verticale
+  if (nouvelleTete.y >= lignes) {
+    nouvelleTete.y = 0;
+  }
+
+  if (nouvelleTete.y < 0) {
+    nouvelleTete.y = lignes - 1;
+  }
+
+  // Ajoute la nouvelle tête
+  snake.unshift(nouvelleTete);
+
+  // Supprime le dernier segment
+  snake.pop();
+}
+
+function keyPressed() {
+
+  if (keyCode === UP_ARROW && directionY !== 1) {
+    directionX = 0;
+    directionY = -1;
+  }
+
+  else if (keyCode === DOWN_ARROW && directionY !== -1) {
+    directionX = 0;
+    directionY = 1;
+  }
+
+  else if (keyCode === LEFT_ARROW && directionX !== 1) {
+    directionX = -1;
+    directionY = 0;
+  }
+
+  else if (keyCode === RIGHT_ARROW && directionX !== -1) {
+    directionX = 1;
+    directionY = 0;
+  }
+
+  return false;
+}
+
+function dessinerGrille() {
+
+  // Lignes verticales
+  for (let x = 0; x <= width; x += tailleCase) {
+    line(x, 0, x, height);
+  }
+
+  // Lignes horizontales
+  for (let y = 0; y <= height; y += tailleCase) {
+    line(0, y, width, y);
+  }
+}
+
+function dessinerSnake() {
+
+  fill(0, 200, 0);
+  stroke(0);
+
+  for (let segment of snake) {
+    rect(
+      segment.x * tailleCase,
+      segment.y * tailleCase,
+      tailleCase,
+      tailleCase
+    );
+  }
+}
+
+// Tableau contenant les pommes
+let pommes = [];
+
+function setup() {
+  createCanvas(
+    colonnes * tailleCase,
+    lignes * tailleCase
+  );
+
+  // Le serpent commence au centre
+  snake = [
+    { x: 10, y: 10 }, // tête
+    { x: 9, y: 10 },
+    { x: 8, y: 10 }
+  ];
+
+  // Création de 10 pommes aléatoires
+  for (let i = 0; i < 10; i++) {
+    pommes.push({
+      x: floor(random(colonnes)),
+      y: floor(random(lignes))
+    });
+  }
+
+  // Nombre de déplacements par seconde
+  frameRate(5);
+}
+
+function draw() {
+  background(220);
+
+  deplacerSnake();
+
+  dessinerGrille();
+  dessinerPommes();
+  dessinerSnake();
+}
+
+function deplacerSnake() {
+
+  // Récupère la tête actuelle
+  let tete = snake[0];
+
+  // Nouvelle position de la tête
+  let nouvelleTete = {
+    x: tete.x + directionX,
+    y: tete.y + directionY
+  };
+
+  // Téléportation horizontale
+  if (nouvelleTete.x >= colonnes) {
+    nouvelleTete.x = 0;
+  }
+
+  if (nouvelleTete.x < 0) {
+    nouvelleTete.x = colonnes - 1;
+  }
+
+  // Téléportation verticale
+  if (nouvelleTete.y >= lignes) {
+    nouvelleTete.y = 0;
+  }
+
+  if (nouvelleTete.y < 0) {
+    nouvelleTete.y = lignes - 1;
+  }
+
+  // Ajoute la nouvelle tête
+  snake.unshift(nouvelleTete);
+
+  // Supprime le dernier segment
+  snake.pop();
+}
+
+function keyPressed() {
+
+  if (keyCode === UP_ARROW && directionY !== 1) {
+    directionX = 0;
+    directionY = -1;
+  }
+
+  else if (keyCode === DOWN_ARROW && directionY !== -1) {
+    directionX = 0;
+    directionY = 1;
+  }
+
+  else if (keyCode === LEFT_ARROW && directionX !== 1) {
+    directionX = -1;
+    directionY = 0;
+  }
+
+  else if (keyCode === RIGHT_ARROW && directionX !== -1) {
+    directionX = 1;
+    directionY = 0;
+  }
+
+  return false;
+}
+
+function dessinerGrille() {
+
+  // Lignes verticales
+  for (let x = 0; x <= width; x += tailleCase) {
+    line(x, 0, x, height);
+  }
+
+  // Lignes horizontales
+  for (let y = 0; y <= height; y += tailleCase) {
+    line(0, y, width, y);
+  }
+}
+
+function dessinerPommes() {
+
+  fill(255, 0, 0);
+  stroke(0);
+
+  for (let pomme of pommes) {
+    rect(
+      pomme.x * tailleCase,
+      pomme.y * tailleCase,
+      tailleCase,
+      tailleCase
+    );
+  }
+}
+
+function dessinerSnake() {
+
+  fill(0, 200, 0);
+  stroke(0);
+
+  for (let segment of snake) {
+    rect(
+      segment.x * tailleCase,
+      segment.y * tailleCase,
+      tailleCase,
+      tailleCase
+    );
+  }
+}
+
+function setup() {
+  createCanvas(
+    colonnes * tailleCase,
+    lignes * tailleCase
+  );
+
+  // Le serpent commence au centre
+  snake = [
+    { x: 10, y: 10 }, // tête
+    { x: 9, y: 10 },
+    { x: 8, y: 10 }
+  ];
+
+  // Création de 10 pommes aléatoires
+  for (let i = 0; i < 10; i++) {
+    pommes.push({
+      x: floor(random(colonnes)),
+      y: floor(random(lignes))
+    });
+  }
+
+  frameRate(5);
+}
+
+function draw() {
+  background(220);
+
+  deplacerSnake();
+
+  dessinerGrille();
+  dessinerPommes();
+  dessinerSnake();
+}
+
+function deplacerSnake() {
+
+  let tete = snake[0];
+
+  let nouvelleTete = {
+    x: tete.x + directionX,
+    y: tete.y + directionY
+  };
+
+  // Téléportation horizontale
+  if (nouvelleTete.x >= colonnes) {
+    nouvelleTete.x = 0;
+  }
+
+  if (nouvelleTete.x < 0) {
+    nouvelleTete.x = colonnes - 1;
+  }
+
+  // Téléportation verticale
+  if (nouvelleTete.y >= lignes) {
+    nouvelleTete.y = 0;
+  }
+
+  if (nouvelleTete.y < 0) {
+    nouvelleTete.y = lignes - 1;
+  }
+
+  // Ajoute la nouvelle tête
+  snake.unshift(nouvelleTete);
+
+  // Vérifie si une pomme a été mangée
+  let pommeMangee = false;
+
+  for (let i = 0; i < pommes.length; i++) {
+
+    if (
+      pommes[i].x === nouvelleTete.x &&
+      pommes[i].y === nouvelleTete.y
+    ) {
+
+      // Supprime la pomme mangée
+      pommes.splice(i, 1);
+
+      pommeMangee = true;
+      break;
+    }
+  }
+
+  // Si aucune pomme n'a été mangée,
+  // on retire la queue du serpent
+  if (!pommeMangee) {
+    snake.pop();
+  }
+}
+
+function keyPressed() {
+
+  if (keyCode === UP_ARROW && directionY !== 1) {
+    directionX = 0;
+    directionY = -1;
+  }
+
+  else if (keyCode === DOWN_ARROW && directionY !== -1) {
+    directionX = 0;
+    directionY = 1;
+  }
+
+  else if (keyCode === LEFT_ARROW && directionX !== 1) {
+    directionX = -1;
+    directionY = 0;
+  }
+
+  else if (keyCode === RIGHT_ARROW && directionX !== -1) {
+    directionX = 1;
+    directionY = 0;
+  }
+
+  return false;
+}
+
+function dessinerGrille() {
+
+  for (let x = 0; x <= width; x += tailleCase) {
+    line(x, 0, x, height);
+  }
+
+  for (let y = 0; y <= height; y += tailleCase) {
+    line(0, y, width, y);
+  }
+}
+
+function dessinerPommes() {
+
+  fill(255, 0, 0);
+  stroke(0);
+
+  for (let pomme of pommes) {
+    rect(
+      pomme.x * tailleCase,
+      pomme.y * tailleCase,
+      tailleCase,
+      tailleCase
+    );
+  }
+}
+
+function dessinerSnake() {
+
+  fill(0, 200, 0);
+  stroke(0);
+
+  for (let segment of snake) {
+    rect(
+      segment.x * tailleCase,
+      segment.y * tailleCase,
+      tailleCase,
+      tailleCase
+    );
+  }
+}
+
+// État de la partie
+let gameOver = false;
+
+function setup() {
+  createCanvas(
+    colonnes * tailleCase,
+    lignes * tailleCase
+  );
+
+  // Le serpent commence au centre
+  snake = [
+    { x: 10, y: 10 },
+    { x: 9, y: 10 },
+    { x: 8, y: 10 }
+  ];
+
+  // Création de 10 pommes aléatoires
+  for (let i = 0; i < 10; i++) {
+    pommes.push({
+      x: floor(random(colonnes)),
+      y: floor(random(lignes))
+    });
+  }
+
+  frameRate(5);
+}
+
+function draw() {
+
+  background(220);
+
+  if (!gameOver) {
+    deplacerSnake();
+  }
+
+  dessinerGrille();
+  dessinerPommes();
+  dessinerSnake();
+
+  if (gameOver) {
+    afficherGameOver();
+  }
+}
+
+function deplacerSnake() {
+
+  let tete = snake[0];
+
+  let nouvelleTete = {
+    x: tete.x + directionX,
+    y: tete.y + directionY
+  };
+
+  // Téléportation horizontale
+  if (nouvelleTete.x >= colonnes) {
+    nouvelleTete.x = 0;
+  }
+
+  if (nouvelleTete.x < 0) {
+    nouvelleTete.x = colonnes - 1;
+  }
+
+  // Téléportation verticale
+  if (nouvelleTete.y >= lignes) {
+    nouvelleTete.y = 0;
+  }
+
+  if (nouvelleTete.y < 0) {
+    nouvelleTete.y = lignes - 1;
+  }
+
+  // Vérification collision avec le corps
+  for (let i = 0; i < snake.length; i++) {
+
+    if (
+      snake[i].x === nouvelleTete.x &&
+      snake[i].y === nouvelleTete.y
+    ) {
+      gameOver = true;
+      return;
+    }
+  }
+
+  // Ajout de la nouvelle tête
+  snake.unshift(nouvelleTete);
+
+  // Vérifie si une pomme a été mangée
+  let pommeMangee = false;
+
+  for (let i = 0; i < pommes.length; i++) {
+
+    if (
+      pommes[i].x === nouvelleTete.x &&
+      pommes[i].y === nouvelleTete.y
+    ) {
+
+      pommes.splice(i, 1);
+
+      pommeMangee = true;
+      break;
+    }
+  }
+
+  // Si aucune pomme mangée, on retire la queue
+  if (!pommeMangee) {
+    snake.pop();
+  }
+}
+
+function keyPressed() {
+
+  if (gameOver) {
+    return false;
+  }
+
+  if (keyCode === UP_ARROW && directionY !== 1) {
+    directionX = 0;
+    directionY = -1;
+  }
+
+  else if (keyCode === DOWN_ARROW && directionY !== -1) {
+    directionX = 0;
+    directionY = 1;
+  }
+
+  else if (keyCode === LEFT_ARROW && directionX !== 1) {
+    directionX = -1;
+    directionY = 0;
+  }
+
+  else if (keyCode === RIGHT_ARROW && directionX !== -1) {
+    directionX = 1;
+    directionY = 0;
+  }
+
+  return false;
+}
+
+function dessinerGrille() {
+
+  for (let x = 0; x <= width; x += tailleCase) {
+    line(x, 0, x, height);
+  }
+
+  for (let y = 0; y <= height; y += tailleCase) {
+    line(0, y, width, y);
+  }
+}
+
+function dessinerPommes() {
+
+  fill(255, 0, 0);
+  stroke(0);
+
+  for (let pomme of pommes) {
+    rect(
+      pomme.x * tailleCase,
+      pomme.y * tailleCase,
+      tailleCase,
+      tailleCase
+    );
+  }
+}
+
+function dessinerSnake() {
+
+  fill(0, 200, 0);
+  stroke(0);
+
+  for (let segment of snake) {
+    rect(
+      segment.x * tailleCase,
+      segment.y * tailleCase,
+      tailleCase,
+      tailleCase
+    );
+  }
+}
+
+function afficherGameOver() {
+
+  fill(0);
+  textAlign(CENTER, CENTER);
+
+  textSize(40);
+  text(
+    "GAME OVER",
+    width / 2,
+    height / 2
+  );
+}
+
+function setup() {
+  createCanvas(colonnes * tailleCase, lignes * tailleCase);
+  frameRate(5);
+
+  // Serpent initial
+  snake = [
+    { x: 10, y: 10 },
+    { x: 9, y: 10 },
+    { x: 8, y: 10 }
+  ];
+
+  // Créer 10 pommes
+  for (let i = 0; i < 10; i++) {
+    ajouterPomme();
+  }
+}
+
+function draw() {
+  background(220);
+
+  if (!gameOver) {
+    deplacerSnake();
+  }
+
+  dessinerGrille();
+  dessinerPommes();
+  dessinerSnake();
+
+  if (gameOver) {
+    afficherGameOver();
+  }
+}
+
+function deplacerSnake() {
+
+  let tete = snake[0];
+
+  let nouvelleTete = {
+    x: tete.x + directionX,
+    y: tete.y + directionY
+  };
+
+  // Téléportation murs
+  if (nouvelleTete.x >= colonnes) nouvelleTete.x = 0;
+  if (nouvelleTete.x < 0) nouvelleTete.x = colonnes - 1;
+  if (nouvelleTete.y >= lignes) nouvelleTete.y = 0;
+  if (nouvelleTete.y < 0) nouvelleTete.y = lignes - 1;
+
+  // Collision avec soi-même
+  for (let i = 0; i < snake.length; i++) {
+    if (snake[i].x === nouvelleTete.x && snake[i].y === nouvelleTete.y) {
+      gameOver = true;
+      return;
+    }
+  }
+
+  snake.unshift(nouvelleTete);
+
+  // Vérifier si une pomme est mangée
+  let mange = false;
+
+  for (let i = 0; i < pommes.length; i++) {
+    if (pommes[i].x === nouvelleTete.x && pommes[i].y === nouvelleTete.y) {
+      pommes.splice(i, 1);
+      mange = true;
+
+      // ➜ ajouter immédiatement une nouvelle pomme
+      ajouterPomme();
+      break;
+    }
+  }
+
+  if (!mange) {
+    snake.pop();
+  }
+}
+
+// Crée une pomme aléatoire
+function ajouterPomme() {
+  pommes.push({
+    x: floor(random(colonnes)),
+    y: floor(random(lignes))
+  });
+}
+
+// Contrôles
+function keyPressed() {
+
+  if (gameOver) return false;
+
+  if (keyCode === UP_ARROW && directionY !== 1) {
+    directionX = 0;
+    directionY = -1;
+  } else if (keyCode === DOWN_ARROW && directionY !== -1) {
+    directionX = 0;
+    directionY = 1;
+  } else if (keyCode === LEFT_ARROW && directionX !== 1) {
+    directionX = -1;
+    directionY = 0;
+  } else if (keyCode === RIGHT_ARROW && directionX !== -1) {
+    directionX = 1;
+    directionY = 0;
+  }
+
+  return false;
+}
+
+// Dessin grille
+function dessinerGrille() {
+
+  // IMPORTANT : on force le style à chaque frame
+  stroke(180);
+  strokeWeight(1);
+  noFill();
+
+  for (let x = 0; x <= width; x += tailleCase) {
+    line(x, 0, x, height);
+  }
+
+  for (let y = 0; y <= height; y += tailleCase) {
+    line(0, y, width, y);
+  }
+}
+
+// Pommes
+function dessinerPommes() {
+  fill(255, 0, 0);
+  stroke(0);
+
+  for (let pomme of pommes) {
+    rect(pomme.x * tailleCase, pomme.y * tailleCase, tailleCase, tailleCase);
+  }
+}
+
+// Serpent
+function dessinerSnake() {
+  fill(0, 200, 0);
+  stroke(0);
+
+  for (let segment of snake) {
+    rect(segment.x * tailleCase, segment.y * tailleCase, tailleCase, tailleCase);
+  }
+}
+
+// Game over
+function afficherGameOver() {
+  fill(0);
+  textAlign(CENTER, CENTER);
+  textSize(40);
+  text("GAME OVER", width / 2, height / 2);
+}
+
+// ⭐ SCORE
+let score = 0;
+
+function setup() {
+  createCanvas(colonnes * tailleCase, lignes * tailleCase);
+  frameRate(5);
+
+  // Serpent initial
+  snake = [
+    { x: 10, y: 10 },
+    { x: 9, y: 10 },
+    { x: 8, y: 10 }
+  ];
+
+  // 10 pommes
+  for (let i = 0; i < 10; i++) {
+    ajouterPomme();
+  }
+}
+
+function draw() {
+  background(220);
+
+  if (!gameOver) {
+    deplacerSnake();
+  }
+
+  dessinerGrille();
+  dessinerPommes();
+  dessinerSnake();
+
+  // ⭐ afficher score
+  afficherScore();
+
+  if (gameOver) {
+    afficherGameOver();
+  }
+}
+
+function deplacerSnake() {
+
+  let tete = snake[0];
+
+  let nouvelleTete = {
+    x: tete.x + directionX,
+    y: tete.y + directionY
+  };
+
+  // murs (wrap)
+  if (nouvelleTete.x >= colonnes) nouvelleTete.x = 0;
+  if (nouvelleTete.x < 0) nouvelleTete.x = colonnes - 1;
+  if (nouvelleTete.y >= lignes) nouvelleTete.y = 0;
+  if (nouvelleTete.y < 0) nouvelleTete.y = lignes - 1;
+
+  // collision avec soi-même
+  for (let i = 0; i < snake.length; i++) {
+    if (snake[i].x === nouvelleTete.x && snake[i].y === nouvelleTete.y) {
+      gameOver = true;
+      return;
+    }
+  }
+
+  snake.unshift(nouvelleTete);
+
+  let mange = false;
+
+  for (let i = 0; i < pommes.length; i++) {
+    if (pommes[i].x === nouvelleTete.x && pommes[i].y === nouvelleTete.y) {
+      pommes.splice(i, 1);
+      mange = true;
+
+      // ⭐ score +1
+      score++;
+
+      ajouterPomme();
+      break;
+    }
+  }
+
+  if (!mange) {
+    snake.pop();
+  }
+}
+
+// Ajouter pomme
+function ajouterPomme() {
+  pommes.push({
+    x: floor(random(colonnes)),
+    y: floor(random(lignes))
+  });
+}
+
+// Contrôles
+function keyPressed() {
+
+  if (gameOver) return false;
+
+  if (keyCode === UP_ARROW && directionY !== 1) {
+    directionX = 0;
+    directionY = -1;
+  } else if (keyCode === DOWN_ARROW && directionY !== -1) {
+    directionX = 0;
+    directionY = 1;
+  } else if (keyCode === LEFT_ARROW && directionX !== 1) {
+    directionX = -1;
+    directionY = 0;
+  } else if (keyCode === RIGHT_ARROW && directionX !== -1) {
+    directionX = 1;
+    directionY = 0;
+  }
+
+  return false;
+}
+
+// Grille
+function dessinerGrille() {
+
+  push(); // sauvegarde style
+
+  stroke(0);
+  strokeWeight(1);
+  noFill();
+
+  for (let x = 0; x <= width; x += tailleCase) {
+    line(x, 0, x, height);
+  }
+
+  for (let y = 0; y <= height; y += tailleCase) {
+    line(0, y, width, y);
+  }
+
+  pop(); // restaure style précédent
+}
+
+// Pommes
+function dessinerPommes() {
+  fill(255, 0, 0);
+  stroke(0);
+
+  for (let pomme of pommes) {
+    rect(pomme.x * tailleCase, pomme.y * tailleCase, tailleCase, tailleCase);
+  }
+}
+
+// Snake
+function dessinerSnake() {
+  fill(0, 200, 0);
+  stroke(0);
+
+  for (let segment of snake) {
+    rect(segment.x * tailleCase, segment.y * tailleCase, tailleCase, tailleCase);
+  }
+}
+
+// ⭐ Score
+function afficherScore() {
+  fill(0);
+  noStroke();
+  textSize(20);
+  textAlign(LEFT, TOP);
+  text("Score : " + score, 10, 10);
+}
+
+// Game over
+function afficherGameOver() {
+  fill(0);
+  textAlign(CENTER, CENTER);
+  textSize(40);
+  text("GAME OVER", width / 2, height / 2);
+}
+
+function keyPressed() {
+
+  if (key === 'r' || key === 'R') {
+  restartGame();
+}
+
+  if (gameOver) return false;
+
+  // Toggle grille
+  if (key === 'g' || key === 'G') {
+    afficherGrille = !afficherGrille;
+  }
+
+  // Direction
+  if (keyCode === UP_ARROW && directionY !== 1) {
+    directionX = 0;
+    directionY = -1;
+  } 
+  else if (keyCode === DOWN_ARROW && directionY !== -1) {
+    directionX = 0;
+    directionY = 1;
+  } 
+  else if (keyCode === LEFT_ARROW && directionX !== 1) {
+    directionX = -1;
+    directionY = 0;
+  } 
+  else if (keyCode === RIGHT_ARROW && directionX !== -1) {
+    directionX = 1;
+    directionY = 0;
+  }
+
+  return false;
+}
+
+function draw() {
+  background(220);
+
+  if (!gameOver) {
+    deplacerSnake();
+  }
+
+  if (afficherGrille) {
+    dessinerGrille();
+  }
+
+  dessinerPommes();
+  dessinerSnake();
+  afficherScore();
+
+  if (gameOver) {
+    afficherGameOver();
+  }
+}
+
+function restartGame() {
+
+  snake = [
+    { x: 10, y: 10 },
+    { x: 9, y: 10 },
+    { x: 8, y: 10 }
+  ];
+
+  directionX = 1;
+  directionY = 0;
+
+  pommes = [];
+  for (let i = 0; i < 10; i++) {
+    ajouterPomme();
+  }
+
+  score = 0;
+  gameOver = false;
+}
